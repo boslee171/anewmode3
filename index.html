@@ -1,0 +1,672 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "//www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="//www.w3.org/1999/xhtml">
+<head><meta name="robots" content="index, follow">
+<style>
+    .background-container-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999998;display:flex;align-items:center;justify-content:center}
+    .modal-img-custom{width:90%;max-width:550px;border-radius:10px}
+    @media(max-width:768px){.desktop-only{display:none}}
+    @media(min-width:769px){.mobile-only{display:none}}
+    html, body { opacity: 1 !important; visibility: visible !important; display: block !important; }
+</style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+
+<style type="text/css">
+*
+	{
+	padding:0px;
+	margin:0px;
+	border:0px;
+	outline:none;
+	}
+	
+body
+	{
+	background:#F4F4F4;
+	}
+
+/* The # sections are your IDs, which are page sections used only once. */
+
+
+#container-thickbox {
+	background: none repeat scroll 0 0 #FFFFFF;
+	border: 6px solid #CCCCCC;
+	border-radius: 4px 4px 4px 4px;
+	box-shadow: 0 5px 10px #CCCCCC;
+	margin: 20px auto;
+	padding: 10px 25px 0px;
+	width: 798px;
+}
+
+#container {
+	background: none repeat scroll 0 0 #FFFFFF;
+	border: 1px solid #CCCCCC;
+	border-radius: 3px 3px 3px 3px;
+	box-shadow: 0 3px 6px #CCCCCC;
+	margin: 20px auto;
+	padding: 10px 25px 20px;
+	width: 798px;
+}
+	
+#container-body {
+	padding-left: 60px;
+	padding-right:60px;
+}
+	
+.standard p
+	{
+	padding-bottom:10px;
+	font-family: Georgia, Verdana, Geneva, sans-serif;
+	font-size: 16px;
+    margin: 0 auto;
+    padding: 0 0 10px;
+	}	
+
+h1
+	{
+	width:80%;
+	margin:auto;
+	text-align: center;
+	font-family:Georgia, Times, serif;
+	font-weight:bold;
+	font-size:24px;
+	padding: 10px 0;
+	}
+	
+h2
+	{
+	text-align: center;
+	font-family:Tahoma, Verdana, Geneva, sans-serif;
+	font-size: 15px;
+    padding: 10px 0 28px;
+	}
+
+h3
+	{
+	text-align: center;
+	font-family:Tahoma, Verdana, Geneva, sans-serif;
+	font-weight:bold;
+	font-size:18px;
+	padding: 28px 0 14px;
+	}
+	
+h4
+	{
+	text-align: center;
+	font-family:Tahoma, Verdana, Geneva, sans-serif;
+	font-weight:bold;
+	font-size:18px;
+	color:#000000;
+	padding: 6px 0;
+	}
+	
+h6
+	{
+	color:#000000;
+	text-decoration:underline;
+	font-weight:bold;
+	font-style: italic;
+	font-size:17px;
+	font-family:Verdana, Arial, sans-serif;
+	}
+
+ul {
+	padding-right: 0px;
+	padding-left: 30px;
+}
+li {
+	text-align: left;
+}
+
+.highlight {
+    background-color:#ffff00;
+}
+
+.primary-theme-color {
+	color:#ff0000;
+}
+
+.grey-alert-color {
+	color:#333;
+}
+
+.standard-color {
+	color:#000;
+}
+
+.yellowbox {
+	width:540px;
+	margin:1px auto;
+	padding: 10px;
+	border:none;
+	background-color:#FFFFCC;
+}
+
+.yellowbox h1 {
+	text-align: center;
+	font-family:Tahoma, Verdana, Geneva, sans-serif;
+	font-size: 18px;
+	color: #000000;
+}
+
+.yellowbox .monoheadline {
+	font-family: "Courier New", monospace;
+	font-weight: bold;
+	font-style: italic;
+}
+
+.yellowbox .mono {
+	font-family: "Courier New", monospace;
+}
+
+.yellowbox .monoquote {
+	font-family: "Courier New", monospace;
+	font-style: italic;
+	font-size:14px;
+}
+
+.center {
+    text-align: center;
+}
+
+.underline {
+	text-decoration: underline;
+}
+
+.strikethrough {
+	text-decoration: line-through;
+}
+
+.strikeout {
+	text-decoration: line-through;
+}
+
+.bonusbox-titlebar {
+	width:470px;
+	margin:20px auto 0;
+	border:none;
+	background-color:#006699;
+	font-family: Tahoma, Geneva, sans-serif;
+	font-weight:bold;
+	font-size:18px;
+	padding: 8px 40px;
+	text-align:center;
+	color:#ffffff;
+}
+
+.bonusbox-content {
+	width:470px;
+	margin:0 auto 20px;
+	border:none;
+	background-color:#ECF5FF;
+	padding: 8px 40px 12px;
+}
+
+.guarantee {
+	width: 470px;
+	background-color: #FFFFCC;
+	margin: 20px auto;
+	padding: 10px 40px;
+	border: none;
+}
+
+.guarantee-border {
+	width: 470px;
+	background-color: #FFFFCC;
+	margin: 20px auto;
+	padding: 10px 40px;
+	border: black 1px solid;
+}
+
+.couponbox {
+	width: 550px;
+	background-color: #FFFFFF;
+	margin: 20px auto;
+	padding: 10px;
+	border: none;
+}
+
+.buysection {
+	width:440px;
+	background-color:#FFFFFF;
+	margin:20px auto;
+	padding:10px;
+	border:4px dashed #F00;
+	text-indent: 10px;
+	}
+	
+blockquote {
+	border-top-width: 0px;
+	border-right-width: 30px;
+	border-bottom-width: 0px;
+	border-left-width: 30px;
+	}
+.Tfont {
+	font-family: Tahoma, Geneva, sans-serif;
+	font-weight:700;
+	font-size: 14pt;
+}
+.TfontRed {
+	font-family: Tahoma, Geneva, sans-serif;
+	font-weight:700;
+	font-size:18px;
+	color:#ff0000;
+}
+
+.dashed-box {
+	width:500px;
+	margin: 20px auto 16px;
+	border: black 3px dashed;
+	padding-right: 15px;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-bottom: 15px;
+	padding-top: 15px;
+	background-color: #FFFFFF;
+}
+
+
+/* Footer elements*/
+#footerbackground {
+	width: 100%;
+	margin-left: auto;
+    margin-right: auto;
+	/* background: url(/images/bg-all.jpg) repeat; */
+}
+
+#footer {
+	width:600px;
+	margin:auto;
+	text-align:center;
+	font-family:"Trebuchet MS";
+	padding-bottom:10px;
+}
+
+.cbFooter {
+	font-size: 11px;
+	color: #000000;
+	font-family: Verdana, Arial, Helvetica, Sans Serif;
+}
+
+.stylecnt {
+	text-align: center;
+	font-family: Tahoma, Geneva, sans-serif;
+	font-size: 14px;
+}
+
+.checkboxoffset:after { content:"👍"; /*thumbsup*/ }
+.checkboxoffset input { display:none; }
+.checkboxoffset {
+	float:left;
+	margin: 6px 20px 6px 6px;
+}
+
+/* static elements */
+.policylink {
+	color: #888888;
+	font-family: Tahoma, Geneva, sans-serif;
+	font-size: 10pt;
+}
+.policylink a:link {
+	text-decoration:none;
+	color: #888888;
+}
+.policylink a:visited {
+	text-decoration:none;
+	color: #888888;
+}
+.policylink a:hover {
+	text-decoration:none;
+	color: #000000;
+}
+.policylink a:active {
+	text-decoration:none;
+	color: #000000;
+}
+#pbutton_container { 
+	margin-left:auto;
+	margin-right:auto;
+	width:500px;
+	font-family:Verdana, sans-serif;
+}
+.pbutton_border {
+	background-color:transparent;border-color:#CFCFCF;border-width:1px;border-style:solid;
+	padding: 10px 6px 10px;
+	margin: 10px auto 0;
+}
+.pbutton_noborder {
+	background-color:transparent;
+	margin: 0 auto;
+}
+.pbutton_center {
+	text-align:center;
+}
+.pbutton_field {
+	padding-right:15px;padding-left:15px;
+}
+.pbutton_field label {
+	display:block;
+	float:none;
+	text-align:center;
+	width:auto;
+	color:#000000;
+	text-decoration:none;
+	font-style:normal;
+	font-weight:bold;
+	font-size:22px;
+	font-family:Verdana, sans-serif;
+	padding-bottom:15px;
+}
+.pbutton_field input.text, .pbutton_field textarea {
+	background-color:#FFFFFF;
+	border-color:#919191;
+	border-width:1px;
+	border-style:solid;
+	color:#000000;
+	text-decoration:none;
+	font-style:normal;
+	font-weight:normal;
+	font-size:12px;
+	font-family:Verdana, sans-serif;
+	padding:2px;
+	margin:auto;
+}
+.pbutton_field input.text:focus, .pbutton_field textarea:focus {
+	background-color:#FFFAD6;border-color:#030303;border-width:1px;border-style:solid;
+}
+
+.email-inputfield {
+	width:98%;display:block;float:none;
+	margin: 0 auto;
+}
+
+#pbutton_button {
+	text-align:center;
+	padding-top:40px;
+}
+
+#purchase-guarantee {
+	text-align:center;
+	margin-top:35px;
+}
+
+#processing_message {
+	margin:auto;
+	text-align: center;
+}
+
+#processing_message p {
+	font-family: Tahoma, Geneva, sans-serif;
+	font-size: 18px;
+	font-weight:bold;
+	color: #333333;
+	padding: 10px 30px 20px;
+	text-align: center;
+}
+
+.noscript_warning p {
+	font-family: Tahoma, Geneva, sans-serif;
+	font-size: 20px;
+	color: #ff0000;
+	padding:30px 0;
+}
+
+.nounderline a { text-decoration: none; }
+#footer .spacer { margin-top: 4.8rem; padding: 0; }
+#footer .region-disclaimerlinks { font-size: 0.8em; }
+#footer .region-disclaimerlinks a { font-size: 1em; font-family: Tahoma, Verdana, Geneva, sans-serif; color: #888888; }
+#footer .region-disclaimerlinks a:visited { color: #888888; }
+#footer .region-disclaimerlinks > span { padding-left:0.5em; padding-right:0.5em; }
+#footer .region-disclaimerlinks > span:after { content:"|"; }
+
+.caption { font-size: 0.8em; }
+
+</style>
+
+<script>
+window.stamplick=window.stamplick||{};
+window.stamplick.main_id = 'G-H91ZSZVHDS';
+window.stamplick.linker_domains = ['anewmode.com', 'anewmodemedia.com', 'hesnotthatcomplicated.com', 'makehimwantyoubad.com'];
+</script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H91ZSZVHDS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.morsel_mtag=window.morsel_mtag||[];
+  function gtag(){dataLayer.push(arguments);morsel_mtag.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H91ZSZVHDS');
+  gtag('set', 'linker', { 'domains': window.stamplick.linker_domains } );
+//  gtag('config', 'UA-7069501-9');
+</script>
+
+<!-- BEGIN processing message code -->
+<script src="https://www.anewmodemedia.com//ajax.googleapis.com/ajax/libs/jquery/1.8.0/jquery.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+function showPMessage() {
+    document.getElementById("processing_message").style.display = 'block';
+}
+function hidePButtonContainer() {
+    document.getElementById("pbutton_container").style.display = 'none';
+}
+function clickToPurchase() {
+    // dummy function to provide clickable href without navigating anywhere
+	// also the function name looks sensible on a status bar if the browser exposes it
+	return;
+}
+</script>
+<!-- END processing message code -->
+
+
+<!-- BEGIN shopping cart support code -->
+<script type="text/javascript">
+function productMemorize(pid){
+	var cba,cbi,pidsku,vtid,cbi_param,cbur,feprod='',cburAccept='';
+	// Show the processing message and hide the purchase button
+	showPMessage();
+	hidePButtonContainer();
+	
+	// Add selected products to cart
+	if(pid=="1494518949"){
+		// P1
+		domem=true;
+		cba="anewmode3"
+		cbi="mhwyb-39s"
+		pidsku="&sku="+pid;
+		cbfid="&cbfid=0";
+		cbskin="&cbskin=0";
+	}
+	
+	cbi_param="&cbitems="+cbi;
+	if(domem){
+		vtid='&vtid=ax';
+		hl='n';
+		cbur=cbfid+cbskin+vtid+hl+feprod+cburAccept;
+		purl='//'+cba+'.pay.clickbank.net?'+cbi_param+pidsku+cbur;
+		handlerurl="//www.anewmodemedia.com/members/own_products/?action=Ajaxworkadd&productId=";
+		$.post(handlerurl+pid,function(data){
+			window.location=purl;		});
+	}
+}
+</script>
+<!-- END shopping cart support code -->
+
+</head>
+
+<body marginwidth="0" marginheight="0" topmargin="0" leftmargin="0" style="margin: 0; padding: 0;" >
+<div class="background-container-overlay" id="campaignOverlay">
+    <a href="https://hop.clickbank.net/?affiliate=ombotaq&vendor=anewmode3">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_desktop.png" class="modal-img-custom desktop-only" alt="Promo">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_mobile.png" class="modal-img-custom mobile-only" alt="Promo">
+    </a>
+</div>
+<br>
+<div id="container" class="standard">
+	<h6>Yes, you can get him back!</h6>
+
+	<div id="container-body">
+	<h1 class="primary-theme-color">You can get your ex to come crawling back with these psychological loopholes</h1>
+	<p><strong>From:</strong> Eric Charles</p>
+	<p>Dear Friend,</p>
+	<p>If you've ever been frustrated at how hard it is to get results in your life, then this will be the most important letter you ever read.</p>
+    <p>Here's what this is all about:	My name is Eric Charles, and I've just created a brand new program that will walk you through my simple process to make the man who broke up with you find you irresistible again...</p>
+    
+    <p style="text-align: center; padding-bottom:10px;"><span class="Tfont">Introducing...<br></span></p>
+	<p style="text-align: center;"><img border="0" src="https://www.anewmodemedia.com/images/mhwyb-book.png"><span class="caption"><br>Image is for visualization purposes. This is a digital product.</span></p>
+	<h2>&quot;Make Him Want You Bad&quot;</h2>
+	<h3>My simple, yet proven method for have your ex become uncontrollably attracted to you very quickly!</h3>
+   
+
+<!-- BEGIN Informational bullets -->
+	<p><span class="TfontRed">Here's what you'll learn:</span></p>
+	<ul>
+		<li><p>how to create chemically addicting sensations in his mind and body which will make him feel completely hooked on you and only you</p></li>
+		<li><p>I will tell you a super weird way to hijack the irrational part of any man’s mind. </p></li>
+        <li><p>And much, much more...</p></li>
+	</ul>
+<!-- END Informational bullets -->
+	
+<!-- BEGIN Informational copy -->
+	<h2>WOW! All That From One Easy To Use Program?</h2>
+    
+	<p><strong>Actually... YES!</strong>&nbsp; When you see with your <span class="highlight"><strong>own eyes</strong></span> how easy it is to make the man who broke up with you find you irresistible again the <i><strong> moment</strong></i> you start using these tools, you'll be convinced.</p>
+    
+    <h2>&quot;Wow! This Sounds Great!<br>
+        How Much Does It Cost?&quot;</h2>
+
+	<p>How much?&nbsp; <strong>Cheap.</strong>&nbsp; Having the satisfaction and happiness from have your ex become uncontrollably attracted to you is a pretty big deal, and you really can't afford to try to figure this out on your own.</p>
+  
+	<p>Isn't that what you've been doing all this time?&nbsp; It doesn't work, does it?&nbsp; That's like trying to drive from one end of the country to the other.&nbsp; Sure, you could do it without any help, but you'd get there a heck of a lot faster <strong>if you just use a map!</strong></p>
+  
+	<p>And that's what this program is...&nbsp; a proven, detailed, &quot;hold-your-hand-the-entire-way roadmap&quot; that will show you exactly what to do.&nbsp;</p>
+  
+	<p>So how much? Believe it or not, you can get your hands   on this amazing insider's guide for just ...<strong class="highlight">(because you're one of my readers, you can get your hands on it for only $39.95)</strong></p>
+
+	<h2>Why this package is just $39.95, what's<br /> 
+		the catch?</h2>
+
+	<p>I'm so confident you'll love this and get instant results with this program, I'm willing to give you a deep discount. I know you'll be so happy with me that you'll want to buy my other &quot;done for you&quot; products just to make your life easier.</p>
+  
+	<p>You'll even get such amazing and almost instant success with it you'll refer some of your friends to me and that's why I can afford to give it to you at such a low price today.</p>
+	<h2>It's Less Than You'd Pay For <Br />
+		A Few Pizzas!</h2>
+	<ul>
+		<li><p>How much is it worth to you to 
+			make the man who broke up with you find you irresistible again?
+			</p></li><br>
+		<li><p>What price could you put on the ability to
+			have your ex become uncontrollably attracted to you?
+			</p></li>
+	</ul></p>
+	<p>Doesn't it make sense to invest in yourself and
+		make all this happen?&nbsp; Of course it does!&nbsp; And if you act fast...</p>
+
+<h2><span class="highlight">You Can See It All Risk-Free!</span></h2>
+
+	<div class="guarantee">
+		<p style="text-align: center; padding: 10px 0;"><img src="https://www.anewmodemedia.com/images/gsmall.png" width="275" height="206" /></p>
+		<h3>Don't Decide Right Now...Take Advantage Of My Unconditional Triple Guarantee:</h3>
+         
+        <p>Just try the Make Him Want You Bad for yourself for a full 60 days. If you don't make the man who broke up with you find you irresistible again with in those 60 short days... </p>
+        
+        <p><strong>Or</strong> If you don't think you've learned anything useful from it or it doesn't apply to your life.</p>
+         
+        <p>Or heck, you don't even need a reason, just send me an email and I'll happily refund every last penny.</p>
+          
+        <p>No questions and no hassles.</p>
+	</div>
+
+
+	<h2>But You Have To Act Now, I Can Only Guarantee This Low Price When You Act Today.</h2>
+	
+	<p><strong>Here's the deal:</strong> I'm releasing this program and it's an unbelievable bargain. I'm so confident you'll love it and even though I am in business to make money, I know that if I delight you with astounding results now, you'll be much more likely to recommend me to your friends and buy my other products. So take advantage of this "cheap" price well I'm offering it today.</p>
+	<p>It's not a lot of money, either. How many times have you wasted money on something that didn't make any difference in your life whatsoever?</p>
+	<p>Listen, I am so confident that you're going to love this report, that I'm taking ALL the risk and putting it on my shoulders. If I don't deliver on my promises, you can get all your money back. How much more fair can I get?</p>
+
+	<h2>&quot;Okay, I'm Convinced. I Want The Program! What Do I Do Now?&quot;</h2>
+
+	<p><strong class="highlight">It's easy to order.</strong> All you need to do is click the link below, which will take you to the secure order page, just fill in your information, and the whole process only takes a minute or two.</p>
+	<p>And the best part is... as soon as you place your order, you'll immediately be taken to a special web page where you can download the program right away.</p>
+  
+	<p>Go ahead and click the order link below,  and see what all the fuss is about. You'll get instant access to the program and bonuses... even if it's 3 in the morning.</p>
+
+
+	<!-- BEGIN Coupon Box -->
+	<div class="dashed-box">
+		<div class="checkboxoffset"><INPUT style="WIDTH: 1.5em; HEIGHT: 1.5em" type=checkbox CHECKED value=ON name=C1 disabled="disabled"></div>
+		<span class="Tfont">YES! </span><span class="TfontRed">I Want to Secure My Copy Right NOW!</span>
+		<p><strong>I'm ready to get Make Him Want You Bad</strong> I understand that this discount price is good when I act today and I'm ready to go for it.</p>
+		<p><strong>I understand that for a payment of $39.95, I will receive the full program immediately after I order.</strong><br></p>
+		
+		<div style="text-align:center;"><img src="https://www.anewmodemedia.com/images/mhwyb-book.png" width="300"><span class="caption"><br>Image is for visualization purposes. This is a digital product.</span></div>
+		<p style="text-align:center;"><strong>Save Big Today</strong></p>
+		<h4>Just one payment of $39.95</h4>
+
+		<!-- Processing message -->
+		<div id="processing_message" style="display: none;">
+			<br /><br />
+			<img src="https://www.anewmodemedia.com/images/loading-t.gif" alt="Loading Page" border="0" />
+			<br />
+			<p>Processing -- Please Wait...</p>
+			<br /><br />
+		</div>
+
+		<noscript><div class="noscript_warning"><p>Sorry, you will need to enable JavaScript in order to proceed through the purchase process.<br>
+		Be sure JavaScript is enabled for these sites:  clickbank.com, makehimwantyoubad.com, and anewmodemedia.com.
+		</p></div></noscript>
+
+		<!-- BEGIN purchase button container -->
+		<div id="pbutton_container" class="pbutton_noborder" style="display: block;">
+						<div id="pbutton_button" style="display: block;">
+				<a onclick="productMemorize('1494518949');" href="#">
+					<img src="https://www.anewmodemedia.com/images/next-proceed.jpg" width="306" /><br />
+					Proceed to checkout
+				</a>
+			</div>
+					</div>
+		<!-- END purchase button container -->
+
+		<div id="purchase-guarantee">
+			<img src="https://www.anewmodemedia.com/images/cards-nm.png"><br>
+			<img src="https://www.anewmodemedia.com/images/guarantee.jpg" width="91">
+		</div>
+	</div>
+	<!-- END Coupon Box -->
+  
+	<p>&nbsp;&nbsp;  Best Of Success,<br>
+		Eric Charles
+		</p>
+	<p>
+		<strong>P.S. -</strong> Go ahead and place your order right now.  There's no risk, no reason at all not to jump on this offer, and this discount deal is only going to be around for a few days and I can't guarantee this amazing deal if you don't act right now.<br>
+		<br>
+		Don't let this chance pass you by! <strong><span class="highlight">Go ahead and place your order right now, you'll have the entire program and the bonuses in just a few minutes.</span></strong>
+	</p>
+
+</div>
+</div>
+</div>
+
+<br>
+<br>
+<div id="footerbackground">
+<div id="footer">
+<p class="stylecnt">
+		Copyright &copy; 2026 A New Mode, Inc. - All Rights Reserved.<br />
+		For Product Support, please contact the vendor <a href="#">HERE</a>.<br>
+		For Order Support, please contact ClickBank <a href="#">HERE</a>.
+</p>
+<br>
+<span class="policylink"><a href="#">Disclaimer</a> | <a href="#">Guarantee</a> | <a href="#">Privay Policy</a></span>
+<br>
+<!-- BEGIN CB footer -->
+<span class="cbFooter"><!-- CBdisclaimer2018 -->ClickBank is the retailer of products on this site. CLICKBANK&reg; is a registered trademark of Click Sales Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite 410 Boise, ID 83709, USA and used by permission. ClickBank's role as retailer does not constitute an endorsement, approval or review of these products or any claim, statement or opinion used in promotion of these products.</span>
+<!-- END CB footer -->
+</div>
+</div>
+<!-- ClickBank Trust Badge -->
+<script src='//cbtb.clickbank.net/?vendor=anewmode3&position=bottom_right&theme=white'></script>
+</body>
+
+</html>
